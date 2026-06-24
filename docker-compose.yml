@@ -1,9 +1,6 @@
 services:
-
   hostly:
-
     build: .
-
     container_name: hostly
 
     env_file:
@@ -19,8 +16,11 @@ services:
     expose:
       - "8000"
 
-  nginx:
+    volumes:
+      - static_volume:/app/backend/staticfiles
+      - media_volume:/app/backend/media
 
+  nginx:
     image: nginx:latest
 
     container_name: nginx
@@ -30,6 +30,12 @@ services:
 
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - static_volume:/app/backend/staticfiles
+      - media_volume:/app/backend/media
 
     depends_on:
       - hostly
+
+volumes:
+  static_volume:
+  media_volume:
